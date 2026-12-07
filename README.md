@@ -1,6 +1,6 @@
-﻿# Solana Token Check
+# Solana Token Check
 
-[Try the live demo](https://solana-token-check.twinklingray3.chatgpt.site)
+[Try the live demo](https://solana-token-check.twinklingray3.chatgpt.site) · [64-second walkthrough](https://youtu.be/sA9bEgeEGps)
 
 Check a Solana token address against the CoinGecko listing you meant to use. The check compares full mint addresses and reads both accounts at finalized commitment. The example uses Apple (Backpack Securities) and Apple (Securitize Tokenized Stock). CoinGecko shows AAPL on both listings, and the mints differ.
 
@@ -8,10 +8,12 @@ Check a Solana token address against the CoinGecko listing you meant to use. The
 
 Use Node.js 22.15 or later with a network connection. The project has no dependencies to install.
 
-```powershell
-npm.cmd start
-npm.cmd test
+```sh
+npm test
+npm start
 ```
+
+If PowerShell blocks `npm.ps1`, run `npm.cmd test` and `npm.cmd start`.
 
 Open [the browser preview](http://127.0.0.1:4272). Select **Try two AAPL listings** to check two real mints with the same ticker. Select **Try an exact match** to check the same listing and mint. You can also search by name or ticker and paste a Solana mint address or a token link from Solscan, Solana Explorer or Jupiter.
 
