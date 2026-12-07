@@ -1,0 +1,90 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compare a Solana token address with your intended CoinGecko listing and verify both mints on Solana mainnet.">
+  <title>Solana Token Check</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="wordmark" href="/"><span class="logo" aria-hidden="true"></span>Solana Token Check</a>
+      <span class="network">Solana mainnet</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="intro" aria-labelledby="page-title">
+      <h1 id="page-title">Check the token<br class="desktop-break"> before you swap.</h1>
+      <p>Two tokens can use the same ticker. Compare the address you were sent with the CoinGecko listing you meant.</p>
+    </section>
+
+    <form id="compare" aria-label="Check token identity">
+      <div class="entry-grid">
+        <div class="field-group">
+          <label for="search">Token you meant</label>
+          <input id="search" type="search" maxlength="80" placeholder="Search CoinGecko by name or ticker" autocomplete="off">
+          <select id="coin" aria-label="Select a CoinGecko listing" required></select>
+          <div id="lookup" class="field-status" role="status"></div>
+        </div>
+        <div class="field-group">
+          <label for="mint">Token to check</label>
+          <input id="mint" type="text" placeholder="Paste a mint address or token link" maxlength="512" autocomplete="off" autocapitalize="none" spellcheck="false" required aria-describedby="accepted-links">
+          <p id="accepted-links" class="hint">Solscan, Solana Explorer and Jupiter links work too.</p>
+          <button id="submit" type="submit">Check token</button>
+        </div>
+      </div>
+      <div class="examples">
+        <button id="example-different" type="button">Try two AAPL listings</button>
+        <button id="example-match" type="button">Try an exact match</button>
+      </div>
+    </form>
+
+    <p id="status" class="status" role="status" hidden></p>
+
+    <section id="result" aria-labelledby="verdict" hidden>
+      <div id="verdict-card" class="verdict-card">
+        <div>
+          <h2 id="verdict"></h2>
+          <p id="explanation"></p>
+        </div>
+        <button id="copy" class="secondary" type="button" hidden>Copy check link</button>
+      </div>
+      <p id="copy-status" class="copy-status" role="status" hidden></p>
+      <div class="result-grid">
+        <article id="expected-card" class="token-card">
+          <h3>Intended listing</h3>
+          <div class="identity">
+            <span class="token-icon" aria-hidden="true"><img alt="" hidden><span></span></span>
+            <div><strong class="token-name"></strong><span class="token-symbol"></span></div>
+          </div>
+          <code class="mint-address"></code>
+          <p class="market"></p>
+          <p class="chain"></p>
+          <div class="evidence-links"><a class="coin-link" hidden>CoinGecko listing</a><a class="mint-link">Solana account</a></div>
+        </article>
+        <article id="pasted-card" class="token-card">
+          <h3>Pasted address</h3>
+          <div class="identity">
+            <span class="token-icon" aria-hidden="true"><img alt="" hidden><span></span></span>
+            <div><strong class="token-name"></strong><span class="token-symbol"></span></div>
+          </div>
+          <code class="mint-address"></code>
+          <p class="market"></p>
+          <p class="chain"></p>
+          <div class="evidence-links"><a class="coin-link" hidden>CoinGecko listing</a><a class="mint-link">Solana account</a></div>
+        </article>
+      </div>
+      <p id="provenance" class="provenance"></p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Listings and USD prices from <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">CoinGecko</a>.</span>
+    <span>Read-only lookup. No wallet connection.</span>
+  </footer>
+</body>
+</html>
